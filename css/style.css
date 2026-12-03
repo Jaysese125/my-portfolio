@@ -1427,6 +1427,7 @@ html[data-palette="ember"] .ark-palette-swatch--tidal { opacity: 0.35; }
     padding-left: 1rem;
     margin: 0;
     font-style: italic;
+    white-space: pre-wrap;
 }
 
 .ark-split-main {
@@ -1451,6 +1452,7 @@ html[data-palette="ember"] .ark-palette-swatch--tidal { opacity: 0.35; }
     color: var(--ink-light-soft);
     font-size: 0.75rem;
     line-height: 1.6;
+    white-space: pre-wrap;
 }
 
 .ark-split-main p:last-child {
@@ -1719,6 +1721,7 @@ html[data-palette="ember"] .ark-palette-swatch--tidal { opacity: 0.35; }
     position: relative;
     z-index: 1;
     margin-bottom: auto;
+    white-space: pre-wrap;
 }
 
 .ark-skill-card-tags {
@@ -1892,7 +1895,7 @@ html[data-palette="ember"] .ark-palette-swatch--tidal { opacity: 0.35; }
     font-size: 0.65rem;
     color: var(--ink-mute);
     line-height: 1.8;
-    margin-top: -6rem; 
+    margin-top: -7rem; 
     opacity: 0.6;
     display: flex;
     flex-direction: column;
@@ -1902,6 +1905,7 @@ html[data-palette="ember"] .ark-palette-swatch--tidal { opacity: 0.35; }
 
 .ark-contact-legal p {
     margin: 0;
+    white-space: pre-wrap;
 }
 
 .ark-contact-copyright {
@@ -2014,6 +2018,7 @@ html[data-palette="ember"] .ark-palette-swatch--tidal { opacity: 0.35; }
     color: var(--ink-soft);
     font-size: clamp(1rem, 0.9vh + 0.5vw, 1.15rem);
     line-height: 1.65;
+    white-space: pre-wrap;
 }
 
 .ark-rule {
@@ -2378,6 +2383,7 @@ html[data-palette="ember"] .ark-palette-swatch--tidal { opacity: 0.35; }
     font-size: 0.75rem; 
     line-height: 1.5;
     margin-bottom: 1.5rem; 
+    white-space: pre-wrap;
 }
 
 .ark-project-tags {
@@ -2810,9 +2816,12 @@ html[data-palette="ember"] .ark-palette-swatch--tidal { opacity: 0.35; }
         position: relative;
     }
 
+    /* FIX: Constrain radar so it doesn't cause horizontal scrolling */
     .ark-radar-decor {
-        width: 120vw; 
-        height: 120vw;
+        width: 100vw; 
+        height: 100vw;
+        max-width: 600px;
+        max-height: 600px;
         left: 50%;
         top: 30%;
         opacity: 0.3;
@@ -3013,7 +3022,7 @@ html[data-palette="ember"] .ark-palette-swatch--tidal { opacity: 0.35; }
     .ark-skill-slide { flex: 0 0 260px; }
     .ark-boot-logo { width: 100px; }
     
-    .ark-field-label { font-size: 0.55rem; padding: 0.25rem 0.5rem; }
+    .ark-field-label { font-size: 0.65rem; padding: 0.25rem 0.5rem; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -3033,4 +3042,185 @@ html[data-palette="ember"] .ark-palette-swatch--tidal { opacity: 0.35; }
     [data-reveal] { opacity: 1 !important; clip-path: none !important; transform: none !important; transition: none !important; }
     .ark-about-content, .ark-visual-img, .ark-hero-img, .ark-hero-panel, .ark-card, .ark-skill, .ark-contact > * { opacity: 1 !important; transform: none !important; transition: none !important; }
     .ark-hero-scrim::after { animation: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   UTILITIES — visually hidden (screen-reader-only) headings
+   ═══════════════════════════════════════════════════════════════ */
+
+.ark-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.ark-skills-arrows button:disabled {
+    cursor: default;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   PART 25 — INLINE CMS STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Position the admin container at the bottom of the rail */
+/* --- ADMIN LOGIN (BOTTOM OF RAIL) --- */
+.ark-rail-admin {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--rail-bg);
+}
+
+/* Remove all default browser button styles to make it perfectly uniform */
+.ark-rail-admin .ark-rail-link {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    animation: none; 
+}
+
+/* Make the icon glow slightly when hovered (matches other links) */
+.ark-rail-admin .ark-rail-link:hover .ark-rail-link-icon {
+    color: var(--signal);
+    transform: scale(1.1);
+}
+.ark-rail-admin .ark-rail-link:hover {
+    color: var(--signal);
+}
+
+.ark-edit-btn {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 1.5rem; /* Moved down to align with the section's yellow line */
+    right: 1.5rem; /* Added a bit more breathing room from the right edge */
+    z-index: 80; /* CHANGED: Lower than the header (90) so it hides behind it when scrolling */
+    background: var(--signal);
+    color: var(--paper);
+    border: none;
+    padding: 0.5rem 1rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(var(--signal-rgb), 0.3); /* Fixed earlier to use dynamic color */
+    transition: transform 0.2s;
+}
+.ark-edit-btn:hover { transform: scale(1.05); }
+
+/* When body has 'is-admin', show all edit buttons */
+body.is-admin .ark-edit-btn { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+/* Force visibility for project edit buttons inside the slider */
+.ark-project-slide .ark-edit-btn { 
+    top: 1rem; 
+    right: 1rem; 
+}
+/* Modal Overlay */
+.ark-cms-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 17, 16, 0.9);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+.ark-cms-modal.is-open { display: flex; }
+.ark-cms-modal-content {
+    background: var(--paper-layer);
+    border: 1px solid var(--line-l1);
+    border-left: 3px solid var(--signal);
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2rem;
+    position: relative;
+}
+.ark-cms-modal h2 {
+    font-family: var(--mono);
+    color: var(--signal);
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+.ark-cms-modal .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.ark-cms-modal label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+}
+.ark-cms-modal input, .ark-cms-modal textarea {
+    background: var(--paper);
+    border: 1px solid var(--line-l1);
+    color: var(--ink);
+    padding: 0.75rem;
+    font-family: var(--mono);
+    width: 100%;
+}
+.ark-cms-modal input:focus, .ark-cms-modal textarea:focus { border-color: var(--signal); outline: none; }
+.ark-cms-modal .btn {
+    background: var(--signal);
+    color: var(--paper);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--mono);
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 1rem;
+}
+.ark-cms-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+}
+.ark-cms-close:hover { color: var(--signal); }
+
+/* Force visibility for project edit buttons inside the slider */
+/* --- NESTED EDIT BUTTONS (PROJECTS & SKILLS) --- */
+
+/* Projects: Place at top right of the slide, smaller size */
+.ark-project-slide .ark-edit-btn { 
+    top: -12rem; 
+    right: 0rem; 
+    padding: 0.3rem 0.6rem;
+    font-size: 0.6rem;
+    z-index: 10;
+}
+
+/* Skills: Place at bottom right inside the card, smaller size */
+.ark-skill-card .ark-edit-btn {
+    top: auto;
+    bottom: 0.5rem;
+    right: 0.5rem;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.55rem;
+    z-index: 10;
+    box-shadow: 0 2px 10px rgba(var(--signal-rgb), 0.2);
 }

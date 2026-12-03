@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-palette="ember">
 <head>
@@ -6,15 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfolio of Christian Jay Sese — Information Technology Graduate and Aspiring Software Engineer. Explore software development, database, and academic projects.">
     <meta name="theme-color" content="#101110">
+    <link rel="canonical" href="https://jaysese125.github.io/my-portfolio/">
+
+    <script>
+        (function () {
+            try {
+                var p = localStorage.getItem("jayfield-palette");
+                if (p === "ember" || p === "tidal") document.documentElement.setAttribute("data-palette", p);
+            } catch (e) {}
+        })();
+    </script>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Christian Jay Sese | Aspiring Software Engineer">
     <meta property="og:description" content="Information Technology graduate with academic software development experience, database projects, and an IT infrastructure internship.">
     <meta property="og:url" content="https://jaysese125.github.io/my-portfolio/">
-    <meta property="og:image" content="assets/images/homeimg.png">
+    <meta property="og:image" content="https://jaysese125.github.io/my-portfolio/assets/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Christian Jay Sese — Aspiring Software Engineer">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Christian Jay Sese | Portfolio">
     <meta name="twitter:description" content="Information Technology Graduate | Aspiring Software Engineer">
+    <meta name="twitter:image" content="https://jaysese125.github.io/my-portfolio/assets/images/og-image.jpg">
 
     <title>Christian Jay Sese | Aspiring Software Engineer</title>
 
@@ -29,9 +42,12 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="preload" as="image" href="assets/images/logo.png">
-    <link rel="preload" as="image" href="assets/images/homeimg.png" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/images/homeimg.webp" type="image/webp" fetchpriority="high">
 
     <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/script.js" defer></script>
 </head>
 
@@ -101,86 +117,63 @@
         </a>
 
         <nav class="ark-rail-nav" aria-label="Primary navigation">
-
             <a href="#home" class="ark-rail-link active" aria-label="Home">
-                <span class="ark-rail-link-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter">
-                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                        <polyline points="9 22 9 12 15 12 15 22"/>
-                    </svg>
-                </span>
-                <span class="ark-rail-link-text">
-                    <span class="ark-rail-link-index">01</span>
-                    <span class="ark-rail-link-label">Home</span>
-                </span>
+                <span class="ark-rail-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                <span class="ark-rail-link-text"><span class="ark-rail-link-index">01</span><span class="ark-rail-link-label">Home</span></span>
             </a>
-
             <a href="#about" class="ark-rail-link" aria-label="About">
-                <span class="ark-rail-link-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                        <circle cx="12" cy="7" r="4"/>
-                    </svg>
-                </span>
-                <span class="ark-rail-link-text">
-                    <span class="ark-rail-link-index">02</span>
-                    <span class="ark-rail-link-label">About</span>
-                </span>
+                <span class="ark-rail-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                <span class="ark-rail-link-text"><span class="ark-rail-link-index">02</span><span class="ark-rail-link-label">About</span></span>
             </a>
-
             <a href="#projects" class="ark-rail-link" aria-label="Projects">
-                <span class="ark-rail-link-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter">
-                        <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-                        <polyline points="2 17 12 22 22 17"/>
-                        <polyline points="2 12 12 17 22 12"/>
-                    </svg>
-                </span>
-                <span class="ark-rail-link-text">
-                    <span class="ark-rail-link-index">03</span>
-                    <span class="ark-rail-link-label">Projects</span>
-                </span>
+                <span class="ark-rail-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+                <span class="ark-rail-link-text"><span class="ark-rail-link-index">03</span><span class="ark-rail-link-label">Projects</span></span>
             </a>
-
             <a href="#skills" class="ark-rail-link" aria-label="Skills">
-                <span class="ark-rail-link-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter">
-                        <rect x="4" y="4" width="16" height="16"/>
-                        <rect x="9" y="9" width="6" height="6"/>
-                        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
-                    </svg>
-                </span>
-                <span class="ark-rail-link-text">
-                    <span class="ark-rail-link-index">04</span>
-                    <span class="ark-rail-link-label">Skills</span>
-                </span>
+                <span class="ark-rail-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter"><rect x="4" y="4" width="16" height="16"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+                <span class="ark-rail-link-text"><span class="ark-rail-link-index">04</span><span class="ark-rail-link-label">Skills</span></span>
             </a>
-
             <a href="#contact" class="ark-rail-link" aria-label="Contact">
+                <span class="ark-rail-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter"><rect x="2" y="4" width="20" height="16"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                <span class="ark-rail-link-text"><span class="ark-rail-link-index">05</span><span class="ark-rail-link-label">Contact</span></span>
+            </a>
+        </nav>
+                <!-- HIDDEN ADMIN LOGIN -->
+                <div class="ark-rail-admin">
+            <button class="ark-rail-link" id="cmsLoginBtn">
                 <span class="ark-rail-link-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter">
-                        <rect x="2" y="4" width="20" height="16"/>
-                        <polyline points="22,6 12,13 2,6"/>
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                     </svg>
                 </span>
                 <span class="ark-rail-link-text">
-                    <span class="ark-rail-link-index">05</span>
-                    <span class="ark-rail-link-label">Contact</span>
+                    <span class="ark-rail-link-label">LOG IN</span>
                 </span>
-            </a>
-
-        </nav>
-
-        <span class="ark-rail-foot" aria-hidden="true">SYS / ONLINE</span>
+            </button>
+            
+            <button class="ark-rail-link" id="cmsLogoutBtn" style="display: none;">
+                <span class="ark-rail-link-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </span>
+                <span class="ark-rail-link-text">
+                    <span class="ark-rail-link-label">LOG OUT</span>
+                </span>
+            </button>
+        </div>
     </aside>
 
     <div class="ark-shell">
 
         <header class="ark-topbar">
-            <span class="ark-topbar-label">PORTFOLIO / <span class="js-year">2026</span></span>
+            <span class="ark-topbar-label" id="dynamic-topbar-label">PORTFOLIO / <span class="js-year">2026</span></span>
             <span class="ark-topbar-readout">
                 <span class="ark-topbar-dot" aria-hidden="true"></span>
-                SECURE CONNECTION
+                <span id="dynamic-topbar-readout">SECURE CONNECTION</span>
                 <span class="ark-topbar-date" id="liveDate">-- --- ----</span>
                 <span class="ark-topbar-time" id="liveClock">--:--:-- LOCAL</span>
                 <button class="ark-palette-toggle" id="paletteToggle" type="button" aria-label="Toggle accent palette">
@@ -193,22 +186,10 @@
 
         <div class="ark-marquee" aria-hidden="true">
             <div class="ark-marquee-track" id="marqueeTrack">
+                <!-- Populated by JS -->
                 <span>SOFTWARE DEVELOPMENT</span>
                 <span class="ark-marquee-sep">/</span>
                 <span>APPLICATION DEVELOPMENT</span>
-                <span class="ark-marquee-sep">/</span>
-                <span>PYTHON</span>
-                <span class="ark-marquee-sep">/</span>
-                <span>DATABASE SYSTEMS</span>
-                <span class="ark-marquee-sep">/</span>
-                <span>FLASK</span>
-                <span class="ark-marquee-sep">/</span>
-                <span>MYSQL</span>
-                <span class="ark-marquee-sep">/</span>
-                <span>ORACLE DATABASE</span>
-                <span class="ark-marquee-sep">/</span>
-                <span>JAPANESE STUDY</span>
-                <span class="ark-marquee-sep">/</span>
             </div>
         </div>
 
@@ -216,9 +197,10 @@
 
             <!-- HOME -->
             <section id="home" class="ark-section ark-hero-section is-active">
+                <button class="ark-edit-btn" onclick="openModal('home')">EDIT SECTION</button>
 
                 <div class="ark-hero-visual" aria-hidden="true">
-                    <img class="ark-hero-img" src="assets/images/homeimg.png" alt="" width="1200" height="1600" decoding="async">
+                    <img class="ark-hero-img" id="dynamic-hero-image" src="assets/images/homeimg.webp" alt="" width="2048" height="868" decoding="async">
                 </div>
 
                 <div class="ark-hero-scrim" aria-hidden="true"></div>
@@ -232,32 +214,31 @@
                             <span class="ark-kicker-code">// FIELD.JAY</span>
                         </p>
 
-                        <h1 class="ark-display">Christian Jay Sese</h1>
+                        <h1 class="ark-display" id="dynamic-hero-title">Christian Jay Sese</h1>
 
                         <div class="ark-rule" aria-hidden="true"></div>
 
-                        <h2 class="ark-subtitle">Information Technology Graduate &amp; Aspiring Software Engineer</h2>
+                        <h2 class="ark-subtitle" id="dynamic-hero-subtitle">Information Technology Graduate &amp; Aspiring Software Engineer</h2>
 
-                        <p class="ark-lead">
+                        <p class="ark-lead" id="dynamic-hero-lead">
                             A recent IT graduate with academic experience in application development,
-                            database systems, and collaborative software projects, complemented by
-                            hands-on IT infrastructure internship experience.
+                            database systems, and collaborative software projects.
                         </p>
 
                         <div class="ark-status">
                             <span class="ark-status-dot" aria-hidden="true"></span>
                             SYSTEM STATUS: ONLINE
-                            <span class="ark-status-verified">AVAILABLE</span>
+                            <span class="ark-status-verified" id="dynamic-hero-availability">AVAILABLE</span>
                         </div>
 
                         <div class="ark-meta">
                             <div>
                                 <span>FOCUS</span>
-                                <strong>SOFTWARE ENGINEERING</strong>
+                                <strong id="dynamic-hero-focus">SOFTWARE ENGINEERING</strong>
                             </div>
                             <div>
                                 <span>MODE</span>
-                                <strong>OPEN TO OPPORTUNITIES</strong>
+                                <strong id="dynamic-hero-mode">OPEN TO OPPORTUNITIES</strong>
                             </div>
                             <div>
                                 <span>YEAR</span>
@@ -265,13 +246,13 @@
                             </div>
                         </div>
 
-                        <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" download class="ark-hero-resume-btn">
+                        <a href="assets/resume.pdf" id="dynamic-hero-resume" target="_blank" rel="noopener noreferrer" class="ark-hero-resume-btn">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                 <polyline points="7 10 12 15 17 10"></polyline>
                                 <line x1="12" y1="15" x2="12" y2="3"></line>
                             </svg>
-                            DOWNLOAD RESUME
+                            <span id="dynamic-hero-resume-text">DOWNLOAD RESUME</span>
                         </a>
 
                     </div>
@@ -287,13 +268,14 @@
 
             <!-- ABOUT -->
             <section id="about" class="ark-section ark-about-section">
+                <button class="ark-edit-btn" onclick="openModal('about')">EDIT SECTION</button>
 
                 <div class="ark-about-watermark" aria-hidden="true">JAY</div>
 
                 <span class="ark-section-numeral ark-section-numeral--light" aria-hidden="true">02</span>
 
                 <div class="ark-about-visual">
-                    <img class="ark-visual-img" src="assets/images/aboutmeimg.png" alt="Portrait of Christian Jay Sese" width="1200" height="1600" loading="lazy" decoding="async">
+                    <img class="ark-visual-img" id="dynamic-about-image" src="assets/images/aboutmeimg.webp" alt="Portrait of Christian Jay Sese" width="1200" height="1321" loading="lazy" decoding="async">
                 </div>
 
                 <div class="ark-about-layout">
@@ -308,53 +290,19 @@
                         </div>
 
                         <div class="ark-op-progress" data-reveal>
-                            <div class="ark-op-progress-fill"></div>
+                            <div class="ark-op-progress-fill" id="dynamic-about-progress" style="width: 85%;"></div>
                         </div>
 
-                        <blockquote class="ark-op-quote" data-reveal>
-                            "An IT graduate interested in building practical software, understanding how systems work, and continuously improving through hands-on projects."
+                        <blockquote class="ark-op-quote" id="dynamic-about-quote" data-reveal>
+                            "An IT graduate interested in building practical software."
                         </blockquote>
 
                         <div class="ark-split-main" tabindex="0" role="region" aria-label="Profile details" data-reveal>
-
-                            <p>
-                                Hello! I'm Christian Jay Sese, an Information Technology graduate
-                                from Quezon City University. I'm an aspiring software engineer
-                                interested in application development, database systems, and
-                                building useful technology through continuous learning.
+                            <p id="dynamic-about-text">
+                                Hello! I'm Christian Jay Sese...
                             </p>
-
-                            <p>
-                                During my internship at DENSO TEN Solutions Philippines Corporation,
-                                I gained practical experience in IT infrastructure support. My
-                                responsibilities included troubleshooting computer and software
-                                issues, preparing employee laptops, assisting with IT asset
-                                inventory, and working with Power Apps and Power Automate to add
-                                a ticket reassignment workflow to an existing application.
-                            </p>
-
-                            <p>
-                                My academic projects gave me experience working with web
-                                applications and databases. I contributed to a university asset
-                                management system with descriptive and predictive analytics,
-                                helped implement an alumni portal using Python and Flask with
-                                Oracle Database, and experimented with deep learning for brain
-                                MRI image classification using PyTorch.
-                            </p>
-
-                            <p>
-                                I also maintain an Ubuntu Server home lab where I practice Linux
-                                administration, web hosting, firewall configuration, and
-                                intrusion prevention. I am currently strengthening my programming
-                                fundamentals and studying Japanese as part of my long-term
-                                professional development.
-                            </p>
-
                         </div>
                     </div>
-
-                    <span class="ark-visual-crosshair tl" aria-hidden="true"></span>
-                    <span class="ark-visual-crosshair br" aria-hidden="true"></span>
                 </div>
 
                 <span class="ark-field-label ark-field-label--br" aria-hidden="true">
@@ -364,7 +312,9 @@
             </section>
 
             <!-- PROJECTS -->
-            <section id="projects" class="ark-section ark-project-section">
+            <section id="projects" class="ark-section ark-project-section" aria-labelledby="projects-heading">
+                <button class="ark-edit-btn" onclick="openModal('project')">+ ADD PROJECT</button>
+                <h2 class="ark-sr-only" id="projects-heading">Projects</h2>
 
                 <span class="ark-section-numeral" aria-hidden="true">03</span>
 
@@ -382,140 +332,8 @@
                         <div class="ark-radar-crosshair-y"></div>
                     </div>
 
-                    <div class="ark-project-slides">
-
-                        <!-- PROJECT 1: BRAIN MRI -->
-                        <div class="ark-project-slide is-active" data-index="0">
-
-                            <div class="ark-project-visual">
-                                <div class="ark-project-img-wrapper">
-                                    <div class="ark-board-face ark-board-front">
-                                        <img src="assets/images/project-mri.png" alt="Brain MRI Classification" class="ark-project-img" loading="lazy">
-                                    </div>
-                                    <div class="ark-board-face ark-board-back">
-                                        <img src="assets/images/project-mri.png" alt="" class="ark-project-img" loading="lazy">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="ark-project-info" translate="no">
-                                <div class="ark-project-text">
-
-                                    <p class="ark-project-kicker">// PROJECT.01 // AI / MACHINE LEARNING</p>
-
-                                    <h2 class="ark-project-title">BRAIN MRI CLASSIFICATION</h2>
-
-                                    <p class="ark-project-desc">
-                                        An individual deep learning project exploring four-class brain MRI classification using PyTorch, ResNet50, and EfficientNetB0, with Grad-CAM visualizations.
-                                    </p>
-
-                                    <div class="ark-project-tags">PYTORCH · RESNET50 · EFFICIENTNETB0 · GRAD-CAM</div>
-
-                                    <a href="https://github.com/Jaysese125/brain-mri-classification" class="hidden-project-link" style="display:none;"></a>
-
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- PROJECT 2: ASSET MANAGEMENT -->
-                        <div class="ark-project-slide" data-index="1">
-
-                            <div class="ark-project-visual">
-                                <div class="ark-project-img-wrapper">
-                                    <div class="ark-board-face ark-board-front">
-                                        <img src="assets/images/project-asset.jpg" alt="Asset Management System" class="ark-project-img" loading="lazy">
-                                    </div>
-                                    <div class="ark-board-face ark-board-back">
-                                        <img src="assets/images/project-asset.jpg" alt="" class="ark-project-img" loading="lazy">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="ark-project-info" translate="no">
-                                <div class="ark-project-text">
-
-                                    <p class="ark-project-kicker">// PROJECT.02 // CAPSTONE</p>
-
-                                    <h2 class="ark-project-title">ASSET MANAGEMENT SYSTEM</h2>
-
-                                    <p class="ark-project-desc">
-                                        A 13-member university capstone project for QCU. Served as Project Manager and full-stack contributor, helping develop asset tracking, borrowing, maintenance, and predictive analytics features.
-                                    </p>
-
-                                    <div class="ark-project-tags">PHP · JAVASCRIPT · MYSQL · ANALYTICS · FIGMA</div>
-
-                                    <a href="https://www.linkedin.com/in/sesechristianjayb0125/details/projects/" class="hidden-project-link" style="display:none;"></a>
-
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- PROJECT 3: UBUNTU SERVER HOME LAB -->
-                        <div class="ark-project-slide" data-index="2">
-
-                            <div class="ark-project-visual">
-                                <div class="ark-project-img-wrapper">
-                                    <div class="ark-board-face ark-board-front">
-                                        <img src="assets/images/project-active-defense.png" alt="Ubuntu Server Home Lab" class="ark-project-img" loading="lazy">
-                                    </div>
-                                    <div class="ark-board-face ark-board-back">
-                                        <img src="assets/images/project-active-defense.png" alt="" class="ark-project-img" loading="lazy">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="ark-project-info" translate="no">
-                                <div class="ark-project-text">
-
-                                    <p class="ark-project-kicker">// PROJECT.03 // LINUX / INFRASTRUCTURE</p>
-
-                                    <h2 class="ark-project-title">UBUNTU SERVER HOME LAB</h2>
-
-                                    <p class="ark-project-desc">
-                                        Configured Ubuntu Server 24.04 in VirtualBox with SSH, Nginx, UFW, and Fail2Ban. Tested web hosting, firewall rules, and intrusion prevention on a local network.
-                                    </p>
-
-                                    <div class="ark-project-tags">UBUNTU SERVER · VIRTUALBOX · NGINX · UFW · FAIL2BAN</div>
-
-                                    <a href="https://github.com/Jaysese125/Active-Defense-Ubuntu-Lab" class="hidden-project-link" style="display:none;"></a>
-
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- PROJECT 4: ALUMNI PORTAL -->
-                        <div class="ark-project-slide" data-index="3">
-
-                            <div class="ark-project-visual">
-                                <div class="ark-project-img-wrapper">
-                                    <div class="ark-board-face ark-board-front">
-                                        <img src="assets/images/project-alumni.png" alt="QCU Alumni Portal" class="ark-project-img" loading="lazy">
-                                    </div>
-                                    <div class="ark-board-face ark-board-back">
-                                        <img src="assets/images/project-alumni.png" alt="" class="ark-project-img" loading="lazy">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="ark-project-info" translate="no">
-                                <div class="ark-project-text">
-
-                                    <p class="ark-project-kicker">// PROJECT.04 // APPLICATION DEVELOPMENT</p>
-
-                                    <h2 class="ark-project-title">QCU ALUMNI PORTAL</h2>
-
-                                    <p class="ark-project-desc">
-                                        A university alumni portal built with Python and Flask. Worked on frontend development, Oracle Database integration, SQL operations, and Docker-based database setup.
-                                    </p>
-
-                                    <div class="ark-project-tags">PYTHON · FLASK · ORACLE DATABASE · SQL · DOCKER</div>
-
-                                    <a href="https://www.linkedin.com/in/sesechristianjayb0125/details/projects/" class="hidden-project-link" style="display:none;"></a>
-
-                                </div>
-                            </div>
-                        </div>
-
+                    <div class="ark-project-slides" id="dynamic-project-slides">
+                        <!-- Populated by JS -->
                     </div>
 
                     <!-- PROJECT CONTROLS -->
@@ -524,20 +342,17 @@
                         <div class="ark-project-left-controls">
 
                             <div class="ark-project-controls-top">
-                                <a href="https://github.com/Jaysese125/brain-mri-classification" target="_blank" rel="noopener noreferrer" class="ark-btn" id="globalProjectBtn">SEE PROJECT</a>
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="ark-btn" id="globalProjectBtn">SEE PROJECT</a>
 
                                 <span class="ark-project-counter">
                                     <span class="proj-current-num">01</span>
                                     <span class="ark-project-counter-sep">/</span>
-                                    04
+                                    <span class="proj-total-num">00</span>
                                 </span>
                             </div>
 
-                            <div class="ark-project-progress">
-                                <span class="ark-progress-segment is-active"></span>
-                                <span class="ark-progress-segment"></span>
-                                <span class="ark-progress-segment"></span>
-                                <span class="ark-progress-segment"></span>
+                            <div class="ark-project-progress" id="dynamic-project-progress">
+                                <!-- Populated by JS -->
                             </div>
 
                         </div>
@@ -567,7 +382,9 @@
             </section>
 
             <!-- SKILLS -->
-            <section id="skills" class="ark-section">
+            <section id="skills" class="ark-section" aria-labelledby="skills-heading">
+                <button class="ark-edit-btn" onclick="openModal('skill')">+ ADD SKILL</button>
+                <h2 class="ark-sr-only" id="skills-heading">Skills</h2>
 
                 <span class="ark-section-numeral" aria-hidden="true">04</span>
 
@@ -594,68 +411,8 @@
 
                         <div class="ark-skills-slider-wrap" id="skillsWrap">
 
-                            <div class="ark-skills-track">
-
-                                <!-- SLIDE 1 -->
-                                <div class="ark-skill-slide is-active">
-                                    <div class="ark-skill-card">
-                                        <div class="ark-skill-card-num">01</div>
-                                        <h3>PROGRAMMING</h3>
-                                        <p>Python · Java · JavaScript · PHP · SQL · VB.NET</p>
-                                        <div class="ark-skill-card-tags">PROGRAMMING · FUNDAMENTALS</div>
-                                    </div>
-                                </div>
-
-                                <!-- SLIDE 2 -->
-                                <div class="ark-skill-slide">
-                                    <div class="ark-skill-card">
-                                        <div class="ark-skill-card-num">02</div>
-                                        <h3>WEB DEVELOPMENT</h3>
-                                        <p>HTML · CSS · Flask · PHP · JavaScript</p>
-                                        <div class="ark-skill-card-tags">FRONTEND · BACKEND</div>
-                                    </div>
-                                </div>
-
-                                <!-- SLIDE 3 -->
-                                <div class="ark-skill-slide">
-                                    <div class="ark-skill-card">
-                                        <div class="ark-skill-card-num">03</div>
-                                        <h3>DATABASES</h3>
-                                        <p>MySQL · Oracle Database · SQL</p>
-                                        <div class="ark-skill-card-tags">DATA · DATABASE OPERATIONS</div>
-                                    </div>
-                                </div>
-
-                                <!-- SLIDE 4 -->
-                                <div class="ark-skill-slide">
-                                    <div class="ark-skill-card">
-                                        <div class="ark-skill-card-num">04</div>
-                                        <h3>DEVELOPMENT TOOLS</h3>
-                                        <p>Git · GitHub · VS Code · Visual Studio · Eclipse · XAMPP · Docker</p>
-                                        <div class="ark-skill-card-tags">DEVELOPMENT · VERSION CONTROL</div>
-                                    </div>
-                                </div>
-
-                                <!-- SLIDE 5 -->
-                                <div class="ark-skill-slide">
-                                    <div class="ark-skill-card">
-                                        <div class="ark-skill-card-num">05</div>
-                                        <h3>IT &amp; AUTOMATION</h3>
-                                        <p>Linux · Ubuntu Server · VirtualBox · Nginx · Power Apps · Power Automate</p>
-                                        <div class="ark-skill-card-tags">INFRASTRUCTURE · AUTOMATION</div>
-                                    </div>
-                                </div>
-
-                                <!-- SLIDE 6 -->
-                                <div class="ark-skill-slide">
-                                    <div class="ark-skill-card">
-                                        <div class="ark-skill-card-num">06</div>
-                                        <h3>MACHINE LEARNING</h3>
-                                        <p>PyTorch · ResNet50 · EfficientNetB0 · Grad-CAM · Linear Regression</p>
-                                        <div class="ark-skill-card-tags">ACADEMIC PROJECT EXPERIENCE</div>
-                                    </div>
-                                </div>
-
+                            <div class="ark-skills-track" id="dynamic-skills-track">
+                                <!-- Populated by JS -->
                             </div>
                         </div>
 
@@ -694,7 +451,9 @@
             </section>
 
             <!-- CONTACT -->
-            <section id="contact" class="ark-section">
+            <section id="contact" class="ark-section" aria-labelledby="contact-heading">
+                <button class="ark-edit-btn" onclick="openModal('contact')">EDIT LINKS</button>
+                <h2 class="ark-sr-only" id="contact-heading">Contact</h2>
 
                 <span class="ark-section-numeral" aria-hidden="true">05</span>
 
@@ -705,34 +464,28 @@
 
                 <div class="ark-contact-endfield">
 
-                    <img src="assets/images/logo.png" alt="Jayfield Logo" class="ark-contact-logo">
+                    <img src="assets/images/logo.png" id="dynamic-contact-logo" alt="Jayfield Logo" class="ark-contact-logo">
 
                     <div class="ark-contact-links-row">
-                        <a href="https://github.com/Jaysese125" target="_blank" rel="noopener noreferrer">GITHUB</a>
-                        <a href="https://www.linkedin.com/in/sesechristianjayb0125/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
-                        <a href="mailto:sese.christianjay.bayaron@gmail.com">EMAIL</a>
-                        <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" download>RESUME</a>
+                        <a href="https://github.com/Jaysese125" id="dynamic-link-github" target="_blank" rel="noopener noreferrer">GITHUB</a>
+                        <a href="https://www.linkedin.com/in/sesechristianjayb0125/" id="dynamic-link-linkedin" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+                        <a href="mailto:sese.christianjay.bayaron@gmail.com" id="dynamic-link-email">EMAIL</a>
+                        <a href="assets/resume.pdf" id="dynamic-link-resume" target="_blank" rel="noopener noreferrer">RESUME</a>
                     </div>
 
                     <div class="ark-contact-legal">
-                        <p>
+                        <p id="dynamic-legal-1">
                             "Christian Jay Sese Portfolio" is a personal project developed
                             for professional showcase purposes.
                         </p>
-
-                        <p>
+                        <p id="dynamic-legal-2">
                             All trademarks, logos, and brand names are the property of their
-                            respective owners. Their use is for identification and reference
-                            purposes only and does not imply association with or endorsement
-                            by their respective owners.
+                            respective owners.
                         </p>
-
-                        <p>
+                        <p id="dynamic-legal-3">
                             This website is built using HTML5, CSS3, and vanilla JavaScript.
-                            No cookies, trackers, or personal data are collected by this website.
                         </p>
-
-                        <p class="ark-contact-copyright">
+                        <p class="ark-contact-copyright" id="dynamic-copyright">
                             © 2026 JAYFIELD / EDITORIAL REV. All Rights Reserved.
                         </p>
                     </div>
@@ -748,10 +501,24 @@
         </main>
 
         <footer class="ark-footer">
-            <span>© <span class="js-year">2026</span> Christian Jay Sese</span>
-            <span>JAYFIELD / EDITORIAL REV <span class="js-year">2026</span></span>
+            <span id="dynamic-footer-left">© <span class="js-year">2026</span> Christian Jay Sese</span>
+            <span id="dynamic-footer-right">JAYFIELD / EDITORIAL REV <span class="js-year">2026</span></span>
         </footer>
 
+    </div>
+
+    <!-- CMS MODAL -->
+    <div class="ark-cms-modal" id="cmsModal">
+        <div class="ark-cms-modal-content">
+            <button class="ark-cms-close" onclick="closeModal()">[ X ] CLOSE</button>
+            <h2 id="cmsModalTitle">EDIT</h2>
+            <form id="cmsForm">
+                <input type="hidden" id="editType">
+                <input type="hidden" id="editId">
+                <div id="cmsFormFields"></div>
+                <button type="submit" class="btn" id="cmsSaveBtn">SAVE CHANGES</button>
+            </form>
+        </div>
     </div>
 
 </body>
