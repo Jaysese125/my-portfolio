@@ -24,3 +24,13 @@ If you want to clone this repository and run it locally:
 1. Clone the repo:
    ```bash
    git clone https://github.com/Jaysese125/my-portfolio.git
+   ```
+2. Open the project folder in VS Code.
+3. Run a local development server (e.g., using the "Live Server" extension in VS Code, or `python -m http.server`).
+4. Open `index.html` in your browser.
+
+## 👤 Author
+**Christian Jay Sese**
+*   [GitHub](https://github.com/Jaysese125)
+*   [LinkedIn](https://www.linkedin.com/in/sesechristianjayb0125/)
+
